@@ -131,40 +131,164 @@
             }
         });
         
-        // Car body
+        // Car body - Realistic Sedan
         const carGroup = new THREE.Group();
         
-        const carBodyGeometry = new THREE.BoxGeometry(2.5, 1.2, 4.5);
         const carBodyMaterial = new THREE.MeshStandardMaterial({ 
             color: 0xFF0000,
-            metalness: 0.7,
-            roughness: 0.3
+            metalness: 0.8,
+            roughness: 0.2
         });
-        const carBody = new THREE.Mesh(carBodyGeometry, carBodyMaterial);
-        carBody.position.y = 1.2;
-        carBody.castShadow = true;
-        carGroup.add(carBody);
         
-        // Car roof
-        const carRoofGeometry = new THREE.BoxGeometry(2, 0.9, 2.5);
-        const carRoof = new THREE.Mesh(carRoofGeometry, carBodyMaterial);
-        carRoof.position.set(0, 2, -0.3);
-        carRoof.castShadow = true;
-        carGroup.add(carRoof);
+        // Main body (lower part)
+        const mainBodyGeometry = new THREE.BoxGeometry(2.2, 0.8, 5);
+        const mainBody = new THREE.Mesh(mainBodyGeometry, carBodyMaterial);
+        mainBody.position.y = 1;
+        mainBody.castShadow = true;
+        carGroup.add(mainBody);
         
-        // Windshield
-        const windshieldGeometry = new THREE.PlaneGeometry(1.9, 0.8);
+        // Hood (front, slightly tapered)
+        const hoodGeometry = new THREE.BoxGeometry(2.1, 0.3, 1.8);
+        const hood = new THREE.Mesh(hoodGeometry, carBodyMaterial);
+        hood.position.set(0, 1.5, 1.6);
+        hood.rotation.x = -0.1;
+        hood.castShadow = true;
+        carGroup.add(hood);
+        
+        // Trunk (rear)
+        const trunkGeometry = new THREE.BoxGeometry(2.1, 0.4, 1.2);
+        const trunk = new THREE.Mesh(trunkGeometry, carBodyMaterial);
+        trunk.position.set(0, 1.5, -2.1);
+        trunk.rotation.x = 0.08;
+        trunk.castShadow = true;
+        carGroup.add(trunk);
+        
+        // Cabin (passenger area)
+        const cabinGeometry = new THREE.BoxGeometry(2.1, 1, 2.8);
+        const cabin = new THREE.Mesh(cabinGeometry, carBodyMaterial);
+        cabin.position.set(0, 1.9, -0.2);
+        cabin.castShadow = true;
+        carGroup.add(cabin);
+        
+        // Roof (rounded top)
+        const roofGeometry = new THREE.BoxGeometry(1.95, 0.15, 2.6);
+        const roof = new THREE.Mesh(roofGeometry, carBodyMaterial);
+        roof.position.set(0, 2.45, -0.2);
+        roof.castShadow = true;
+        carGroup.add(roof);
+        
+        // Front windshield
         const windshieldMaterial = new THREE.MeshStandardMaterial({ 
             color: 0x88CCFF,
             transparent: true,
-            opacity: 0.4,
+            opacity: 0.3,
             metalness: 0.9,
             roughness: 0.1
         });
-        const windshield = new THREE.Mesh(windshieldGeometry, windshieldMaterial);
-        windshield.position.set(0, 2.2, 0.95);
-        windshield.rotation.x = -0.3;
-        carGroup.add(windshield);
+        const frontWindshieldGeometry = new THREE.PlaneGeometry(1.9, 1);
+        const frontWindshield = new THREE.Mesh(frontWindshieldGeometry, windshieldMaterial);
+        frontWindshield.position.set(0, 2.2, 1.15);
+        frontWindshield.rotation.x = -0.35;
+        carGroup.add(frontWindshield);
+        
+        // Rear windshield
+        const rearWindshieldGeometry = new THREE.PlaneGeometry(1.9, 0.85);
+        const rearWindshield = new THREE.Mesh(rearWindshieldGeometry, windshieldMaterial);
+        rearWindshield.position.set(0, 2.15, -1.45);
+        rearWindshield.rotation.x = 0.3;
+        carGroup.add(rearWindshield);
+        
+        // Side windows (left)
+        const sideWindowGeometry = new THREE.PlaneGeometry(2.4, 0.7);
+        const leftWindow = new THREE.Mesh(sideWindowGeometry, windshieldMaterial);
+        leftWindow.position.set(-1.06, 2.1, -0.2);
+        leftWindow.rotation.y = Math.PI / 2;
+        carGroup.add(leftWindow);
+        
+        // Side windows (right)
+        const rightWindow = new THREE.Mesh(sideWindowGeometry, windshieldMaterial);
+        rightWindow.position.set(1.06, 2.1, -0.2);
+        rightWindow.rotation.y = -Math.PI / 2;
+        carGroup.add(rightWindow);
+        
+        // Front grille
+        const grilleGeometry = new THREE.BoxGeometry(1.8, 0.4, 0.1);
+        const grilleMaterial = new THREE.MeshStandardMaterial({ 
+            color: 0x111111,
+            metalness: 0.6,
+            roughness: 0.4
+        });
+        const grille = new THREE.Mesh(grilleGeometry, grilleMaterial);
+        grille.position.set(0, 1.1, 2.55);
+        grille.castShadow = true;
+        carGroup.add(grille);
+        
+        // Headlights
+        const headlightGeometry = new THREE.BoxGeometry(0.4, 0.3, 0.15);
+        const headlightMaterial = new THREE.MeshStandardMaterial({ 
+            color: 0xFFFFCC,
+            emissive: 0xFFFF88,
+            emissiveIntensity: 0.5,
+            metalness: 0.8,
+            roughness: 0.2
+        });
+        const leftHeadlight = new THREE.Mesh(headlightGeometry, headlightMaterial);
+        leftHeadlight.position.set(-0.7, 1.3, 2.56);
+        carGroup.add(leftHeadlight);
+        
+        const rightHeadlight = new THREE.Mesh(headlightGeometry, headlightMaterial);
+        rightHeadlight.position.set(0.7, 1.3, 2.56);
+        carGroup.add(rightHeadlight);
+        
+        // Taillights
+        const taillightGeometry = new THREE.BoxGeometry(0.35, 0.25, 0.1);
+        const taillightMaterial = new THREE.MeshStandardMaterial({ 
+            color: 0xFF0000,
+            emissive: 0x880000,
+            emissiveIntensity: 0.3,
+            metalness: 0.7,
+            roughness: 0.3
+        });
+        const leftTaillight = new THREE.Mesh(taillightGeometry, taillightMaterial);
+        leftTaillight.position.set(-0.7, 1.2, -2.56);
+        carGroup.add(leftTaillight);
+        
+        const rightTaillight = new THREE.Mesh(taillightGeometry, taillightMaterial);
+        rightTaillight.position.set(0.7, 1.2, -2.56);
+        carGroup.add(rightTaillight);
+        
+        // Side mirrors
+        const mirrorGeometry = new THREE.BoxGeometry(0.15, 0.15, 0.25);
+        const mirrorMaterial = new THREE.MeshStandardMaterial({ 
+            color: 0x000000,
+            metalness: 0.9,
+            roughness: 0.1
+        });
+        const leftMirror = new THREE.Mesh(mirrorGeometry, mirrorMaterial);
+        leftMirror.position.set(-1.2, 2, 0.8);
+        carGroup.add(leftMirror);
+        
+        const rightMirror = new THREE.Mesh(mirrorGeometry, mirrorMaterial);
+        rightMirror.position.set(1.2, 2, 0.8);
+        carGroup.add(rightMirror);
+        
+        // Bumpers
+        const bumperMaterial = new THREE.MeshStandardMaterial({ 
+            color: 0x222222,
+            metalness: 0.5,
+            roughness: 0.5
+        });
+        const frontBumperGeometry = new THREE.BoxGeometry(2.3, 0.3, 0.25);
+        const frontBumper = new THREE.Mesh(frontBumperGeometry, bumperMaterial);
+        frontBumper.position.set(0, 0.7, 2.65);
+        frontBumper.castShadow = true;
+        carGroup.add(frontBumper);
+        
+        const rearBumperGeometry = new THREE.BoxGeometry(2.3, 0.3, 0.25);
+        const rearBumper = new THREE.Mesh(rearBumperGeometry, bumperMaterial);
+        rearBumper.position.set(0, 0.7, -2.65);
+        rearBumper.castShadow = true;
+        carGroup.add(rearBumper);
         
         // Wheels
         const wheels = [];
